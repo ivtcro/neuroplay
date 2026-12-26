@@ -38,7 +38,9 @@ collections:
             fields:
               - { label: "Заголовок", name: "title", widget: "string" }
               - { label: "Подзаголовок", name: "subtitle", widget: "text" }
-              - label: "Карточки", name: "items", widget: "list"
+              - label: "Карточки"
+                name: "items"
+                widget: "list"
                 fields:
                   - { label: "Номер", name: "number", widget: "string" }
                   - { label: "Заголовок", name: "title", widget: "string" }
@@ -51,7 +53,9 @@ collections:
               - { label: "Заголовок", name: "title", widget: "string" }
               - { label: "Первый абзац", name: "paragraph_1", widget: "text" }
               - { label: "Второй абзац", name: "paragraph_2", widget: "text" }
-              - label: "Факты и образование", name: "facts", widget: "list"
+              - label: "Факты и образование"
+                name: "facts"
+                widget: "list"
                 fields:
                   - { label: "Выделенное название", name: "title", widget: "string" }
                   - { label: "Описание", name: "text", widget: "string" }
