@@ -1,5 +1,5 @@
 {
-  "brand": "Нейроигролочка",
+  "brand": "Нейроигрaлочка",
   "subtitle": "Ольги Вавулиной",
   "hero_badge": "Бережное развитие через игру",
   "hero_title": "Нейроигролочка Ольги Вавулиной",
@@ -10,9 +10,18 @@
       "description": "Теплые фотографии с мероприятий British Scouting Overseas.",
       "cover": "/images/uploads/photo1.jpg",
       "images": [
-        { "image": "/images/uploads/photo1.jpg", "caption": "Поход и командные игры" },
-        { "image": "/images/uploads/photo1_2.jpg", "caption": "Задания на свежем воздухе" },
-        { "image": "/images/uploads/photo1_3.jpg", "caption": "Вместе со скаутами" }
+        {
+          "image": "/images/uploads/photo1.jpg",
+          "caption": "Поход и командные игры"
+        },
+        {
+          "image": "/images/uploads/photo1_2.jpg",
+          "caption": "Задания на свежем воздухе"
+        },
+        {
+          "image": "/images/uploads/photo1_3.jpg",
+          "caption": "Вместе со скаутами"
+        }
       ]
     },
     {
@@ -20,8 +29,14 @@
       "description": "Живые онлайн-занятия на интерактивной платформе.",
       "cover": "/images/uploads/photo2.jpg",
       "images": [
-        { "image": "/images/uploads/photo2.jpg", "caption": "Онлайн-встреча" },
-        { "image": "/images/uploads/photo2_2.jpg", "caption": "Интерактивные задания" }
+        {
+          "image": "/images/uploads/photo2.jpg",
+          "caption": "Онлайн-встреча"
+        },
+        {
+          "image": "/images/uploads/photo2_2.jpg",
+          "caption": "Интерактивные задания"
+        }
       ]
     },
     {
@@ -29,8 +44,14 @@
       "description": "Игровые занятия с настольными играми.",
       "cover": "/images/uploads/photo3.jpg",
       "images": [
-        { "image": "/images/uploads/photo3.jpg", "caption": "Разбираем правила на английском" },
-        { "image": "/images/uploads/photo3_2.jpg", "caption": "Командная партия" }
+        {
+          "image": "/images/uploads/photo3.jpg",
+          "caption": "Разбираем правила на английском"
+        },
+        {
+          "image": "/images/uploads/photo3_2.jpg",
+          "caption": "Командная партия"
+        }
       ]
     },
     {
@@ -38,7 +59,10 @@
       "description": "Занятия и чтение в уютной атмосфере библиотеки.",
       "cover": "/images/uploads/photo4.jpg",
       "images": [
-        { "image": "/images/uploads/photo4.jpg", "caption": "В библиотеке с Тоней" }
+        {
+          "image": "/images/uploads/photo4.jpg",
+          "caption": "В библиотеке с Тоней"
+        }
       ]
     }
   ],
