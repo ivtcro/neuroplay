@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235F7A61'/%3E%3Cpath d='M32 50c0-10 8-18 18-18-2 10-8 18-18 18zm0 0c0-10-8-18-18-18 2 10 8 18 18 18zm0-18V14m0 0l-6 6m6-6l6 6' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>Нейроигролочка Ольги Вавулиной</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            creamDark: '#F2ECE1',
+            sage: '#5F7A61',
+            sageLight: '#E8EFE9',
+            sageDark: '#485E4A',
+            terracotta: '#D47B5B',
+            terracottaLight: '#F9EAE4',
+            terracottaDark: '#B86345',
+            mustard: '#D9A74A',
+            mustardLight: '#FBF3E2',
+            ink: '#2F332E',
+            inkMuted: '#5C635A',
+          },
+          fontFamily: {
+            heading: ['Nunito', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(47, 51, 46, 0.08)',
+            hover: '0 18px 36px -12px rgba(47, 51, 46, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; color: #2F332E; background-color: #FAF7F2; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Nunito', sans-serif; }
+    .modal-backdrop { transition: opacity 0.25s ease; }
+    .modal-content { transition: transform 0.25s ease, opacity 0.25s ease; }
+    .hidden-modal { pointer-events: none; opacity: 0; }
+    .hidden-modal .modal-content { transform: translateY(16px) scale(0.98); opacity: 0; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased overflow-x-hidden">
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-ink/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-2xl bg-sage text-white flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c0-5 4-9 9-9-1 5-4 9-9 9zm0 0c0-5-4-9-9-9 1 5 4 9 9 9zm0-9V3m0 0L9 6m3-3l3 3"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div id="brand-name" class="font-heading font-extrabold text-lg sm:text-xl text-ink">Нейроигролочка</div>
+          <div id="brand-subtitle" class="text-xs text-inkMuted font-medium">Ольги Вавулиной</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-inkMuted">
+        <a href="#directions" class="hover:text-sage transition-colors">Направления</a>
+        <a href="#for-whom" class="hover:text-sage transition-colors">Для кого</a>
+        <a href="#about" class="hover:text-sage transition-colors">Обо мне</a>
+        <a href="#gallery" class="hover:text-sage transition-colors">Галерея</a>
+        <a href="#reviews" class="hover:text-sage transition-colors">Отзывы</a>
+        <a href="#diplomas" class="hover:text-sage transition-colors">Дипломы</a>
+        <a href="#contacts" class="px-4 py-2 rounded-full bg-sage text-white hover:bg-sageDark transition-colors shadow-sm">Контакты</a>
+      </nav>
+
+      <button id="mobile-menu-btn" aria-label="Открыть меню" class="md:hidden p-2.5 rounded-xl bg-creamDark text-ink hover:bg-sageLight transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-ink/5 bg-cream px-4 py-4 space-y-2 shadow-soft">
+      <a href="#directions" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Направления</a>
+      <a href="#for-whom" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Для кого</a>
+      <a href="#about" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Обо мне</a>
+      <a href="#gallery" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Галерея</a>
+      <a href="#reviews" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Отзывы</a>
+      <a href="#diplomas" class="block px-4 py-2.5 rounded-xl hover:bg-sageLight text-ink font-medium">Дипломы</a>
+      <a href="#contacts" class="block px-4 py-2.5 rounded-xl bg-sage text-white font-medium text-center">Контакты</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="directions" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sageLight/80 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-terracottaLight/70 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sageLight text-sageDark text-sm font-semibold mb-5">
+            Бережное развитие через игру
+          </div>
+          <h1 id="hero-title" class="font-heading text-3xl sm:text-5xl font-extrabold text-ink leading-tight mb-5">
+            Нейроигролочка Ольги Вавулиной
+          </h1>
+          <p id="hero-text" class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Увлекательные занятия для детей, где нейропсихология, математика и английский язык становятся любимой игрой — без скучной зубрежки и стресса.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sageLight text-sage flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+              </div>
+              <h2 class="font-heading text-2xl font-bold text-ink mb-3">Нейропсихологическая игровая</h2>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Развитие внимания, памяти, межполушарного взаимодействия, саморегуляции и уверенности в себе через продуманные нейроигры.
+              </p>
+            </div>
+            <button type="button" onclick="openRequestModal('Нейропсихологическая игровая')" class="w-full py-3.5 px-5 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sageDark active:scale-[0.99] transition-all shadow-sm">
+              Отправить запрос
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-mustardLight text-mustard flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+              </div>
+              <h2 class="font-heading text-2xl font-bold text-ink mb-3">Нейроматематика</h2>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Живая логика и математика по подходам Л. Г. Петерсон («Игралочка»): учимся считать, рассуждать и любить задачи.
+              </p>
+            </div>
+            <button type="button" onclick="openRequestModal('Нейроматематика')" class="w-full py-3.5 px-5 rounded-2xl bg-mustard text-white font-semibold text-sm hover:brightness-95 active:scale-[0.99] transition-all shadow-sm">
+              Отправить запрос
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-terracottaLight text-terracotta flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                </svg>
+              </div>
+              <h2 class="font-heading text-2xl font-bold text-ink mb-2">Игровой английский</h2>
+              <p class="text-xs font-semibold text-terracotta mb-3">Настолки, компьютерные игры и др.</p>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Разговорная практика без языкового барьера: обсуждаем стратегии, играем, общаемся и естественно запоминаем новую лексику.
+              </p>
+            </div>
+            <button type="button" onclick="openRequestModal('Игровой английский (настолки, компьютерные игры и др.)')" class="w-full py-3.5 px-5 rounded-2xl bg-terracotta text-white font-semibold text-sm hover:bg-terracottaDark active:scale-[0.99] transition-all shadow-sm">
+              Отправить запрос
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЛЯ КОГО -->
+    <section id="for-whom" class="py-16 sm:py-20 bg-creamDark/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Для кого мои занятия</h2>
+          <p class="text-inkMuted text-sm sm:text-base">
+            Занятия подходят детям, которым важно учиться с интересом, в своем темпе и с поддержкой внимательного педагога.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
+            <div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center font-heading font-bold mb-4">01</div>
+            <h3 class="font-heading text-lg font-bold mb-2">Дошкольники</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">Мягкая подготовка к школе через игру: усидчивость, речь, счет и любознательность.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
+            <div class="w-10 h-10 rounded-xl bg-mustardLight text-mustard flex items-center justify-center font-heading font-bold mb-4">02</div>
+            <h3 class="font-heading text-lg font-bold mb-2">Младшие школьники</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">Помощь в укреплении внимания, памяти и логического мышления, чтобы уроки давались легче.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
+            <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta flex items-center justify-center font-heading font-bold mb-4">03</div>
+            <h3 class="font-heading text-lg font-bold mb-2">Развитие мотивации</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">Для детей, которым скучно за обычными учебниками и хочется видеть смысл в обучении.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
+            <div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center font-heading font-bold mb-4">04</div>
+            <h3 class="font-heading text-lg font-bold mb-2">Индивидуально и в клубе</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">Онлайн и офлайн форматы: персональные встречи и теплые разговорные клубы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОБО МНЕ -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[2rem] p-7 sm:p-12 shadow-soft border border-ink/5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5">
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-4">Обо мне</h2>
+              <div class="w-24 h-24 rounded-3xl bg-creamDark flex items-center justify-center mb-5 border border-ink/5">
+                <svg class="w-12 h-12 text-sage/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                </svg>
+              </div>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed mb-4">
+                Меня зовут <strong>Ольга Вавулина</strong>. Я объединяю нейропсихологию, педагогику и живой игровой формат, чтобы дети учились с радостью и уверенностью в своих силах.
+              </p>
+              <p class="text-inkMuted text-sm leading-relaxed">
+                Ниже — ключевые факты о моем образовании и практическом опыте в формате короткого списка.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7">
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">МосГУ</strong> — психология + педагогика, маркетинг</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">Лурия</strong> — нейропсихология</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-mustardLight text-mustard flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">Петерсон</strong> — математика Игралочка</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-terracottaLight text-terracotta flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">Kaplan</strong> — advanced</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">EdPower</strong> — Образовательная Стратегия, Детская мотивация</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-terracottaLight text-terracotta flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">TKT</strong> — English Teacher Cambridge Certificate</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-mustardLight text-mustard flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">Skysmart</strong> онлайн школа — более 1000 уроков</span>
+                </li>
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug"><strong class="text-ink">Scouts</strong> — British Scouting Overseas</span>
+                </li>
+                <li class="sm:col-span-2 flex items-start gap-3 p-3.5 rounded-2xl bg-sageLight/60 border border-sage/15">
+                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold">✓</span>
+                  <span class="text-sm leading-snug font-medium text-ink">Индивидуальные занятия и разговорные клубы</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФОТО И ВИДЕО ГАЛЕРЕЯ (из content.json) -->
+    <section id="gallery" class="py-16 sm:py-20 bg-creamDark/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Фото и видео галерея</h2>
+          <p class="text-inkMuted text-sm sm:text-base">
+            Нажмите на любой раздел или видео, чтобы открыть просмотр в увеличенном окне.
+          </p>
+        </div>
+
+        <h3 class="font-heading text-xl font-bold text-ink mb-5 flex items-center gap-2">
+          <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Фотоальбомы
+        </h3>
+        <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12"></div>
+
+        <h3 class="font-heading text-xl font-bold text-ink mb-5 flex items-center gap-2">
+          <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          Видео
+        </h3>
+        <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ (из content.json) -->
+    <section id="reviews" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Отзывы родителей</h2>
+          <p class="text-inkMuted text-sm">Впечатления о наших занятиях и успехах детей.</p>
+        </div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ДИПЛОМЫ (из content.json) -->
+    <section id="diplomas" class="py-16 sm:py-20 bg-creamDark/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Дипломы об образовании</h2>
+          <p class="text-inkMuted text-sm">Нажмите на карточку сертификата, чтобы рассмотреть его крупнее.</p>
+        </div>
+        <div id="diplomas-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ФОРМА -->
+    <section id="contacts" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Контакты</h2>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+                Оставьте заявку, и мы подберем удобное время для знакомства и первого игрового занятия.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-soft border border-ink/5">
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-sageLight text-sage flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-inkMuted">E-mail</div>
+                  <a id="contact-email" href="mailto:olga.neuro@example.com" class="font-heading font-bold text-ink hover:text-sage transition-colors">olga.neuro@example.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-soft border border-ink/5">
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-terracottaLight text-terracotta flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-inkMuted">Телефон / мессенджеры</div>
+                  <a id="contact-phone" href="tel:+420000000000" class="font-heading font-bold text-ink hover:text-terracotta transition-colors">+420 000 000 000</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-[2rem] p-7 sm:p-10 shadow-soft border border-ink/5">
+            <h3 class="font-heading text-2xl font-bold text-ink mb-6">Отправить запрос</h3>
+            <form id="footer-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-inkMuted mb-1.5">Имя родителя</label>
+                  <input name="name" type="text" required maxlength="120" placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-inkMuted mb-1.5">Телефон / Telegram / Email</label>
+                  <input name="contact" type="text" required maxlength="200" placeholder="@username или телефон" class="w-full px-4 py-3 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-inkMuted mb-1.5">Выберите направление</label>
+                <select name="kind" class="w-full px-4 py-3 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm">
+                  <option>Нейропсихологическая игровая</option>
+                  <option>Нейроматематика</option>
+                  <option>Игровой английский (настолки, компьютерные игры и др.)</option>
+                  <option>Нужна помощь с выбором</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-inkMuted mb-1.5">Сообщение (возраст ребенка, пожелания)</label>
+                <textarea name="message" rows="3" maxlength="2000" placeholder="Расскажите немного о ребенке..." class="w-full px-4 py-3 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm resize-none"></textarea>
+              </div>
+              <input class="hp-field" name="website" type="text" tabindex="-1" autocomplete="off" />
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sageDark transition-colors shadow-sm disabled:opacity-60">
+                Отправить
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-creamDark border-t border-ink/5 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
+      <div>© <span id="year"></span> Нейроигролочка Ольги Вавулиной</div>
+      <div class="flex gap-5">
+        <a href="#directions" class="hover:text-sage transition-colors">Направления</a>
+        <a href="#about" class="hover:text-sage transition-colors">Обо мне</a>
+        <a href="#contacts" class="hover:text-sage transition-colors">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ -->
+  <div id="request-modal" class="modal-backdrop hidden-modal fixed inset-0 z-50 flex items-center justify-center bg-ink/45 backdrop-blur-sm p-4">
+    <div class="modal-content bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+      <button type="button" onclick="closeRequestModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-creamDark text-inkMuted hover:text-ink flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-heading text-2xl font-bold text-ink mb-1">Отправить запрос</h3>
+      <p class="text-xs text-inkMuted mb-5">Оставьте контакты, и я свяжусь с вами в ближайшее время.</p>
+
+      <form id="modal-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-inkMuted mb-1">Выбранное направление</label>
+          <input id="modal-direction" name="kind" type="text" readonly class="w-full px-4 py-2.5 rounded-xl bg-sageLight/70 text-sageDark font-semibold text-sm border border-sage/20" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-inkMuted mb-1">Имя родителя</label>
+          <input name="name" type="text" required maxlength="120" placeholder="Ваше имя" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-inkMuted mb-1">Телефон / Telegram / Email</label>
+          <input name="contact" type="text" required maxlength="200" placeholder="Как с вами связаться?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-inkMuted mb-1">Сообщение</label>
+          <textarea name="message" rows="2" maxlength="2000" placeholder="Возраст ребенка или вопрос..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-ink/10 focus:outline-none focus:border-sage text-sm resize-none"></textarea>
+        </div>
+        <input class="hp-field" name="website" type="text" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sageDark transition-colors shadow-sm mt-2 disabled:opacity-60">
+          Отправить
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ЛАЙТБОКС ДЛЯ АЛЬБОМОВ ФОТО, ВИДЕО И ДИПЛОМОВ -->
+  <div id="lightbox-modal" class="modal-backdrop hidden-modal fixed inset-0 z-50 flex items-center justify-center bg-ink/70 backdrop-blur-sm p-4">
+    <div class="modal-content bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 text-ink hover:bg-creamDark flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="relative bg-ink flex items-center justify-center min-h-[260px] max-h-[65vh] overflow-hidden">
+        <div id="lightbox-media" class="w-full flex items-center justify-center"></div>
+
+        <!-- Кнопки перелистывания альбома -->
+        <button id="lb-prev" type="button" onclick="shiftAlbum(-1)" aria-label="Предыдущее фото" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 text-ink hover:bg-white shadow-md flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="lb-next" type="button" onclick="shiftAlbum(1)" aria-label="Следующее фото" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 text-ink hover:bg-white shadow-md flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <div id="lb-counter" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold"></div>
+      </div>
+
+      <div class="p-6">
+        <h4 id="lightbox-title" class="font-heading text-xl font-bold text-ink mb-1"></h4>
+        <p id="lightbox-desc" class="text-sm text-inkMuted leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- УВЕДОМЛЕНИЕ (TOAST) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <span id="toast-icon" class="w-6 h-6 rounded-full bg-sage text-white flex items-center justify-center text-xs">✓</span>
+    <span id="toast-text">Спасибо! Ваша заявка отправлена.</span>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Модальное окно заявки
+    const requestModal = document.getElementById('request-modal');
+    const modalDirectionInput = document.getElementById('modal-direction');
+    function openRequestModal(directionName) {
+      modalDirectionInput.value = directionName;
+      requestModal.classList.remove('hidden-modal');
+    }
+    function closeRequestModal() {
+      requestModal.classList.add('hidden-modal');
+    }
+    requestModal.addEventListener('click', (e) => { if (e.target === requestModal) closeRequestModal(); });
+
+    // Лайтбокс и перелистывание альбомов
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxMedia = document.getElementById('lightbox-media');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbCounter = document.getElementById('lb-counter');
+
+    let currentAlbum = [];
+    let currentIndex = 0;
+
+    function renderAlbumSlide() {
+      const item = currentAlbum[currentIndex];
+      if (!item) return;
+      lightboxMedia.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.caption || '';
+      img.className = 'w-full max-h-[65vh] object-contain';
+      lightboxMedia.appendChild(img);
+
+      lightboxDesc.textContent = item.caption || '';
+      const multi = currentAlbum.length > 1;
+      lbPrev.classList.toggle('hidden', !multi);
+      lbNext.classList.toggle('hidden', !multi);
+      lbCounter.classList.toggle('hidden', !multi);
+      if (multi) lbCounter.textContent = `${currentIndex + 1} / ${currentAlbum.length}`;
+    }
+
+    function openAlbumLightbox(title, images) {
+      if (!images || !images.length) return;
+      currentAlbum = images;
+      currentIndex = 0;
+      lightboxTitle.textContent = title || '';
+      renderAlbumSlide();
+      lightboxModal.classList.remove('hidden-modal');
+    }
+
+    function shiftAlbum(delta) {
+      if (currentAlbum.length < 2) return;
+      currentIndex = (currentIndex + delta + currentAlbum.length) % currentAlbum.length;
+      renderAlbumSlide();
+    }
+
+    function openLightboxMedia({ title, desc, image, video, poster }) {
+      currentAlbum = [];
+      lbPrev.classList.add('hidden');
+      lbNext.classList.add('hidden');
+      lbCounter.classList.add('hidden');
+
+      lightboxTitle.textContent = title || '';
+      lightboxDesc.textContent = desc || '';
+      lightboxMedia.innerHTML = '';
+
+      if (video) {
+        const v = document.createElement('video');
+        v.src = video;
+        if (poster) v.poster = poster;
+        v.controls = true;
+        v.autoplay = true;
+        v.className = 'w-full max-h-[65vh] bg-black';
+        lightboxMedia.appendChild(v);
+      } else if (image) {
+        const img = document.createElement('img');
+        img.src = image;
+        img.alt = title || '';
+        img.className = 'w-full max-h-[65vh] object-contain';
+        lightboxMedia.appendChild(img);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'p-12 text-center text-white/80 text-sm';
+        placeholder.textContent = 'Изображение скоро будет добавлено.';
+        lightboxMedia.appendChild(placeholder);
+      }
+      lightboxModal.classList.remove('hidden-modal');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden-modal');
+      lightboxMedia.innerHTML = '';
+    }
+    lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeRequestModal(); closeLightbox(); }
+      if (!lightboxModal.classList.contains('hidden-modal') && currentAlbum.length > 1) {
+        if (e.key === 'ArrowLeft') shiftAlbum(-1);
+        if (e.key === 'ArrowRight') shiftAlbum(1);
+      }
+    });
+
+    // Загрузка контента из data/content.json
+    async function loadContent() {
+      try {
+        const res = await fetch('/data/content.json?v=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.brand) document.getElementById('brand-name').textContent = data.brand;
+        if (data.subtitle) document.getElementById('brand-subtitle').textContent = data.subtitle;
+        if (data.hero_badge) document.getElementById('hero-badge').textContent = data.hero_badge;
+        if (data.hero_title) document.getElementById('hero-title').textContent = data.hero_title;
+        if (data.hero_text) document.getElementById('hero-text').textContent = data.hero_text;
+
+        // Фотоальбомы (разделы)
+        const photosEl = document.getElementById('photos-grid');
+        photosEl.innerHTML = '';
+        (data.gallery_photos || []).forEach((album) => {
+          const imgs = album.images || [];
+          const cover = album.cover || (imgs[0] && imgs[0].image) || '';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group text-left bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all border border-ink/5';
+          btn.onclick = () => openAlbumLightbox(album.title, imgs.length ? imgs : [{ image: cover, caption: album.description }]);
+          btn.innerHTML = `
+            <div class="relative h-44 bg-creamDark overflow-hidden">
+              <img src="${cover}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm">
+                ${imgs.length} фото
+              </span>
+            </div>
+            <div class="p-4">
+              <div class="a-title font-heading font-bold text-ink"></div>
+              <div class="text-xs text-inkMuted mt-1">Открыть альбом</div>
+            </div>`;
+          btn.querySelector('img').alt = album.title || '';
+          btn.querySelector('.a-title').textContent = album.title || '';
+          photosEl.appendChild(btn);
+        });
+
+        // Видео с превью-обложками
+        const videosEl = document.getElementById('videos-grid');
+        videosEl.innerHTML = '';
+        (data.gallery_videos || []).forEach((v) => {
+          const grad = v.theme === 'terracotta' ? 'from-terracotta/85 to-terracottaDark/90' : 'from-sage/85 to-sageDark/90';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group relative h-56 sm:h-64 rounded-3xl overflow-hidden shadow-soft hover:shadow-hover transition-all flex flex-col items-center justify-center p-6 text-center text-white';
+          btn.onclick = () => openLightboxMedia({ title: v.title, desc: v.subtitle, video: v.video_url, poster: v.poster });
+          btn.innerHTML = `
+            ${v.poster ? `<img src="${v.poster}" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-br ${grad} ${v.poster ? 'opacity-65 group-hover:opacity-55' : 'opacity-100'} transition-opacity"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-md">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="v-title font-heading text-xl font-bold drop-shadow-sm"></div>
+              <div class="v-sub text-sm text-white/90 mt-1 drop-shadow-sm"></div>
+            </div>`;
+          btn.querySelector('.v-title').textContent = v.title || '';
+          btn.querySelector('.v-sub').textContent = v.subtitle || '';
+          videosEl.appendChild(btn);
+        });
+
+        // Отзывы
+        const reviewsEl = document.getElementById('reviews-grid');
+        reviewsEl.innerHTML = '';
+        const avatarColors = ['bg-sageLight text-sage', 'bg-terracottaLight text-terracotta', 'bg-mustardLight text-mustard'];
+        (data.reviews || []).forEach((rev, i) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-3xl p-7 shadow-soft border border-ink/5 flex flex-col justify-between';
+          const initial = (rev.author || 'О').trim().charAt(0).toUpperCase();
+          card.innerHTML = `
+            <p class="r-text text-sm text-inkMuted leading-relaxed mb-6"></p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full ${avatarColors[i % 3]} font-heading font-bold flex items-center justify-center">${initial}</div>
+              <div>
+                <div class="r-author font-heading font-bold text-sm text-ink"></div>
+                <div class="r-dir text-xs text-inkMuted"></div>
+              </div>
+            </div>`;
+          card.querySelector('.r-text').textContent = `«${rev.text || ''}»`;
+          card.querySelector('.r-author').textContent = rev.author || '';
+          card.querySelector('.r-dir').textContent = rev.direction || '';
+          reviewsEl.appendChild(card);
+        });
+
+        // Дипломы
+        const diplomasEl = document.getElementById('diplomas-grid');
+        diplomasEl.innerHTML = '';
+        (data.diplomas || []).forEach((d) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bg-white rounded-2xl p-4 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all border border-ink/5 text-center flex flex-col items-center justify-center aspect-[3/4] overflow-hidden';
+          btn.onclick = () => openLightboxMedia({ title: d.title, desc: d.subtitle, image: d.image });
+          if (d.image) {
+            btn.innerHTML = `
+              <img src="${d.image}" alt="" class="w-full h-36 object-cover rounded-xl mb-3" />
+              <div class="d-title font-heading font-bold text-sm text-ink"></div>
+              <div class="d-sub text-[11px] text-inkMuted mt-0.5"></div>`;
+          } else {
+            btn.innerHTML = `
+              <div class="w-11 h-11 rounded-xl bg-sageLight text-sage flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="d-title font-heading font-bold text-sm text-ink"></div>
+              <div class="d-sub text-[11px] text-inkMuted mt-1"></div>`;
+          }
+          btn.querySelector('.d-title').textContent = d.title || '';
+          btn.querySelector('.d-sub').textContent = d.subtitle || '';
+          diplomasEl.appendChild(btn);
+        });
+
+        // Контакты
+        if (data.contacts) {
+          if (data.contacts.email) {
+            const em = document.getElementById('contact-email');
+            em.textContent = data.contacts.email;
+            em.href = 'mailto:' + data.contacts.email;
+          }
+          if (data.contacts.phone) {
+            const ph = document.getElementById('contact-phone');
+            ph.textContent = data.contacts.phone;
+            ph.href = 'tel:' + data.contacts.phone.replace(/[^\d+]/g, '');
+          }
+        }
+      } catch (e) {
+        console.error('Ошибка загрузки content.json', e);
+      }
+    }
+
+    // Toast-уведомление
+    const toast = document.getElementById('toast');
+    const toastIcon = document.getElementById('toast-icon');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer;
+    function showToast(message, isError = false) {
+      clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toastIcon.textContent = isError ? '!' : '✓';
+      toastIcon.className = 'w-6 h-6 rounded-full text-white flex items-center justify-center text-xs ' + (isError ? 'bg-terracotta' : 'bg-sage');
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 4000);
+    }
+
+    // Отправка форм на /api/lead
+    async function submitLeadForm(form, closeModalOnSuccess = false) {
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Отправляем...';
+      const payload = {
+        kind: (form.kind ? form.kind.value : 'Заявка').trim(),
+        name: form.name.value.trim(),
+        contact: form.contact.value.trim(),
+        message: form.message.value.trim(),
+        website: form.website.value.trim()
+      };
+      try {
+        const resp = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.status === 429) {
+          showToast('Слишком много запросов. Подождите минуту и попробуйте снова.', true);
+          return;
+        }
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        form.reset();
+        if (closeModalOnSuccess) closeRequestModal();
+        showToast('Спасибо! Ваша заявка успешно отправлена.');
+      } catch (err) {
+        showToast('Не удалось отправить заявку. Попробуйте чуть позже.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    document.getElementById('modal-form').addEventListener('submit', (e) => { e.preventDefault(); submitLeadForm(e.target, true); });
+    document.getElementById('footer-form').addEventListener('submit', (e) => { e.preventDefault(); submitLeadForm(e.target, false); });
+
+    loadContent();
+  </script>
+</body>
+</html>

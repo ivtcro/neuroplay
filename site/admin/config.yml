@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: ВАШ_GITHUB_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site"
+    label: "Содержимое сайта"
+    files:
+      - name: "content"
+        label: "Главная страница"
+        file: "data/content.json"
+        fields:
+          - { label: "Название", name: "brand", widget: "string" }
+          - { label: "Подзаголовок", name: "subtitle", widget: "string" }
+          - { label: "Плашка над заголовком", name: "hero_badge", widget: "string" }
+          - { label: "Главный заголовок", name: "hero_title", widget: "string" }
+          - { label: "Описание под заголовком", name: "hero_text", widget: "text" }
+          - label: "Фотоальбомы (разделы)"
+            name: "gallery_photos"
+            widget: "list"
+            fields:
+              - { label: "Название раздела", name: "title", widget: "string" }
+              - { label: "Описание", name: "description", widget: "text", required: false }
+              - { label: "Обложка альбома", name: "cover", widget: "image" }
+              - label: "Фотографии внутри раздела"
+                name: "images"
+                widget: "list"
+                fields:
+                  - { label: "Фото", name: "image", widget: "image" }
+                  - { label: "Подпись к фото", name: "caption", widget: "string", required: false }
+          - label: "Видеогалерея"
+            name: "gallery_videos"
+            widget: "list"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "string", required: false }
+              - { label: "Ссылка на видео (MP4)", name: "video_url", widget: "string" }
+              - { label: "Превью-картинка (постер)", name: "poster", widget: "image", required: false }
+              - { label: "Цвет карточки", name: "theme", widget: "select", options: ["sage", "terracotta"], default: "sage" }
+          - label: "Отзывы"
+            name: "reviews"
+            widget: "list"
+            fields:
+              - { label: "Автор", name: "author", widget: "string" }
+              - { label: "Направление", name: "direction", widget: "string", required: false }
+              - { label: "Текст отзыва", name: "text", widget: "text" }
+          - label: "Дипломы"
+            name: "diplomas"
+            widget: "list"
+            fields:
+              - { label: "Название", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "string", required: false }
+              - { label: "Скан диплома", name: "image", widget: "image", required: false }
+          - label: "Контакты"
+            name: "contacts"
+            widget: "object"
+            fields:
+              - { label: "E-mail", name: "email", widget: "string" }
+              - { label: "Телефон", name: "phone", widget: "string" }

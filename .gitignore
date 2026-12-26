@@ -1,0 +1,11 @@
+# Локальные SSH-ключи (никогда не коммитить!)
+.ssh/id_ed25519_github
+.ssh/id_ed25519_github.pub
+.ssh/*
+!.ssh/config
+
+# Служебные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

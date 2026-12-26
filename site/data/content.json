@@ -1,0 +1,109 @@
+{
+  "brand": "Нейроигролочка",
+  "subtitle": "Ольги Вавулиной",
+  "hero_badge": "Бережное развитие через игру",
+  "hero_title": "Нейроигролочка Ольги Вавулиной",
+  "hero_text": "Увлекательные занятия для детей, где нейропсихология, математика и английский язык становятся любимой игрой — без скучной зубрежки и стресса.",
+  "gallery_photos": [
+    {
+      "title": "1) Со скаутов",
+      "description": "Теплые фотографии с мероприятий British Scouting Overseas.",
+      "cover": "/images/uploads/photo1.jpg",
+      "images": [
+        { "image": "/images/uploads/photo1.jpg", "caption": "Поход и командные игры" },
+        { "image": "/images/uploads/photo1_2.jpg", "caption": "Задания на свежем воздухе" },
+        { "image": "/images/uploads/photo1_3.jpg", "caption": "Вместе со скаутами" }
+      ]
+    },
+    {
+      "title": "2) С урока онлайн на платформе",
+      "description": "Живые онлайн-занятия на интерактивной платформе.",
+      "cover": "/images/uploads/photo2.jpg",
+      "images": [
+        { "image": "/images/uploads/photo2.jpg", "caption": "Онлайн-встреча" },
+        { "image": "/images/uploads/photo2_2.jpg", "caption": "Интерактивные задания" }
+      ]
+    },
+    {
+      "title": "3) С урока с настолками",
+      "description": "Игровые занятия с настольными играми.",
+      "cover": "/images/uploads/photo3.jpg",
+      "images": [
+        { "image": "/images/uploads/photo3.jpg", "caption": "Разбираем правила на английском" },
+        { "image": "/images/uploads/photo3_2.jpg", "caption": "Командная партия" }
+      ]
+    },
+    {
+      "title": "4) Из библиотеки с Тоней",
+      "description": "Занятия и чтение в уютной атмосфере библиотеки.",
+      "cover": "/images/uploads/photo4.jpg",
+      "images": [
+        { "image": "/images/uploads/photo4.jpg", "caption": "В библиотеке с Тоней" }
+      ]
+    }
+  ],
+  "gallery_videos": [
+    {
+      "title": "Презентация себя и проекта",
+      "subtitle": "«Говорящая голова»",
+      "video_url": "/videos/demo.mp4",
+      "poster": "/images/uploads/video_cover1.jpg",
+      "theme": "sage"
+    },
+    {
+      "title": "Нарезка фото и видео с уроков",
+      "subtitle": "Атмосфера наших встреч",
+      "video_url": "/videos/demo.mp4",
+      "poster": "/images/uploads/video_cover2.jpg",
+      "theme": "terracotta"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Анна, мама Миши (7 лет)",
+      "direction": "Нейроматематика",
+      "text": "Сын раньше не хотел слышать про математику, а теперь сам напоминает о занятии с Ольгой. Очень теплый и мягкий подход!"
+    },
+    {
+      "author": "Екатерина, мама Сони (9 лет)",
+      "direction": "Игровой английский",
+      "text": "Игровой английский стал для дочки настоящим праздником. Через настольные игры она наконец перестала бояться говорить вслух."
+    },
+    {
+      "author": "Мария, мама Льва (6 лет)",
+      "direction": "Нейроигровая",
+      "text": "Через пару месяцев нейропсихологических игр ребенок стал заметно внимательнее и спокойнее делать школьные задания."
+    }
+  ],
+  "diplomas": [
+    {
+      "title": "МосГУ",
+      "subtitle": "Психология и педагогика",
+      "image": "/images/uploads/diploma1.jpg"
+    },
+    {
+      "title": "Лурия",
+      "subtitle": "Нейропсихология",
+      "image": "/images/uploads/diploma2.jpg"
+    },
+    {
+      "title": "Петерсон",
+      "subtitle": "Математика Игралочка",
+      "image": ""
+    },
+    {
+      "title": "Kaplan",
+      "subtitle": "Advanced",
+      "image": ""
+    },
+    {
+      "title": "TKT Cambridge",
+      "subtitle": "English Teacher",
+      "image": ""
+    }
+  ],
+  "contacts": {
+    "email": "olga.neuro@example.com",
+    "phone": "+420 000 000 000"
+  }
+}
