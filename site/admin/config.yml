@@ -5,7 +5,7 @@ backend:
   base_url: https://neuroplay.cz
   auth_endpoint: api/auth  
 
-media_folder: "images/uploads"
+media_folder: "site/images/uploads"
 public_folder: "/images/uploads"
 
 collections:
@@ -14,7 +14,7 @@ collections:
     files:
       - name: "content"
         label: "Главная страница"
-        file: "data/content.json"
+        file: "site/data/content.json"
         fields:
           - { label: "Название", name: "brand", widget: "string" }
           - { label: "Подзаголовок", name: "subtitle", widget: "string" }
