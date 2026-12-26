@@ -747,7 +747,13 @@
         if (closeModalOnSuccess) closeRequestModal();
         showToast('Спасибо! Ваша заявка успешно отправлена.');
       } catch (err) {
-        showToast('Не удалось отправить заявку. Попробуйте чуть позже.', true);
+        const email = (document.getElementById('contact-email')?.textContent || '').trim();
+        const phone = (document.getElementById('contact-phone')?.textContent || '').trim();
+        const fallback = [email, phone].filter(Boolean).join(' или ');
+        const msg = fallback
+          ? `Не удалось отправить заявку. Напишите напрямую: ${fallback}.`
+          : 'Не удалось отправить заявку. Попробуйте чуть позже.';
+        showToast(msg, true);
       } finally {
         btn.disabled = false;
         btn.textContent = originalText;
