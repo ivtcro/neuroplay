@@ -1,7 +1,9 @@
 backend:
   name: github
-  repo: ВАШ_GITHUB_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ
+  repo: ivtcro/neuroplay
   branch: main
+  base_url: https://neuroplay.cz
+  auth_endpoint: api/auth  
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
