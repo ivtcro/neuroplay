@@ -113,59 +113,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-sageLight text-sage flex items-center justify-center mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                </svg>
-              </div>
-              <h2 class="font-heading text-2xl font-bold text-ink mb-3">Нейропсихологическая игровая</h2>
-              <p class="text-sm text-inkMuted leading-relaxed mb-6">
-                Развитие внимания, памяти, межполушарного взаимодействия, саморегуляции и уверенности в себе через продуманные нейроигры.
-              </p>
-            </div>
-            <button type="button" onclick="openRequestModal('Нейропсихологическая игровая')" class="w-full py-3.5 px-5 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sageDark active:scale-[0.99] transition-all shadow-sm">
-              Отправить запрос
-            </button>
-          </div>
-
-          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-mustardLight text-mustard flex items-center justify-center mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-                </svg>
-              </div>
-              <h2 class="font-heading text-2xl font-bold text-ink mb-3">Нейроматематика</h2>
-              <p class="text-sm text-inkMuted leading-relaxed mb-6">
-                Живая логика и математика по подходам Л. Г. Петерсон («Игралочка»): учимся считать, рассуждать и любить задачи.
-              </p>
-            </div>
-            <button type="button" onclick="openRequestModal('Нейроматематика')" class="w-full py-3.5 px-5 rounded-2xl bg-mustard text-white font-semibold text-sm hover:brightness-95 active:scale-[0.99] transition-all shadow-sm">
-              Отправить запрос
-            </button>
-          </div>
-
-          <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-terracottaLight text-terracotta flex items-center justify-center mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
-                </svg>
-              </div>
-              <h2 class="font-heading text-2xl font-bold text-ink mb-2">Игровой английский</h2>
-              <p class="text-xs font-semibold text-terracotta mb-3">Настолки, компьютерные игры и др.</p>
-              <p class="text-sm text-inkMuted leading-relaxed mb-6">
-                Разговорная практика без языкового барьера: обсуждаем стратегии, играем, общаемся и естественно запоминаем новую лексику.
-              </p>
-            </div>
-            <button type="button" onclick="openRequestModal('Игровой английский (настолки, компьютерные игры и др.)')" class="w-full py-3.5 px-5 rounded-2xl bg-terracotta text-white font-semibold text-sm hover:bg-terracottaDark active:scale-[0.99] transition-all shadow-sm">
-              Отправить запрос
-            </button>
-          </div>
-        </div>
+        <div id="directions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"></div>
       </div>
     </section>
 
@@ -173,34 +121,13 @@
     <section id="for-whom" class="py-16 sm:py-20 bg-creamDark/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Для кого мои занятия</h2>
-          <p class="text-inkMuted text-sm sm:text-base">
+          <h2 id="audience-title" class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-3">Для кого мои занятия</h2>
+          <p id="audience-subtitle" class="text-inkMuted text-sm sm:text-base">
             Занятия подходят детям, которым важно учиться с интересом, в своем темпе и с поддержкой внимательного педагога.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
-            <div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center font-heading font-bold mb-4">01</div>
-            <h3 class="font-heading text-lg font-bold mb-2">Дошкольники</h3>
-            <p class="text-sm text-inkMuted leading-relaxed">Мягкая подготовка к школе через игру: усидчивость, речь, счет и любознательность.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
-            <div class="w-10 h-10 rounded-xl bg-mustardLight text-mustard flex items-center justify-center font-heading font-bold mb-4">02</div>
-            <h3 class="font-heading text-lg font-bold mb-2">Младшие школьники</h3>
-            <p class="text-sm text-inkMuted leading-relaxed">Помощь в укреплении внимания, памяти и логического мышления, чтобы уроки давались легче.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
-            <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta flex items-center justify-center font-heading font-bold mb-4">03</div>
-            <h3 class="font-heading text-lg font-bold mb-2">Развитие мотивации</h3>
-            <p class="text-sm text-inkMuted leading-relaxed">Для детей, которым скучно за обычными учебниками и хочется видеть смысл в обучении.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-6 shadow-soft border border-ink/5">
-            <div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center font-heading font-bold mb-4">04</div>
-            <h3 class="font-heading text-lg font-bold mb-2">Индивидуально и в клубе</h3>
-            <p class="text-sm text-inkMuted leading-relaxed">Онлайн и офлайн форматы: персональные встречи и теплые разговорные клубы.</p>
-          </div>
-        </div>
+        <div id="audience-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
@@ -210,59 +137,18 @@
         <div class="bg-white rounded-[2rem] p-7 sm:p-12 shadow-soft border border-ink/5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-5">
-              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-4">Обо мне</h2>
+              <h2 id="about-title" class="font-heading text-3xl sm:text-4xl font-extrabold text-ink mt-2 mb-4">Обо мне</h2>
               <div class="w-24 h-24 rounded-3xl bg-creamDark flex items-center justify-center mb-5 border border-ink/5">
                 <svg class="w-12 h-12 text-sage/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
                 </svg>
               </div>
-              <p class="text-inkMuted text-sm sm:text-base leading-relaxed mb-4">
-                Меня зовут <strong>Ольга Вавулина</strong>. Я объединяю нейропсихологию, педагогику и живой игровой формат, чтобы дети учились с радостью и уверенностью в своих силах.
-              </p>
-              <p class="text-inkMuted text-sm leading-relaxed">
-                Ниже — ключевые факты о моем образовании и практическом опыте в формате короткого списка.
-              </p>
+              <p id="about-p1" class="text-inkMuted text-sm sm:text-base leading-relaxed mb-4"></p>
+              <p id="about-p2" class="text-inkMuted text-sm leading-relaxed"></p>
             </div>
 
             <div class="lg:col-span-7">
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">МосГУ</strong> — психология + педагогика, маркетинг</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">Лурия</strong> — нейропсихология</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-mustardLight text-mustard flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">Петерсон</strong> — математика Игралочка</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-terracottaLight text-terracotta flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">Kaplan</strong> — advanced</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">EdPower</strong> — Образовательная Стратегия, Детская мотивация</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-terracottaLight text-terracotta flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">TKT</strong> — English Teacher Cambridge Certificate</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-mustardLight text-mustard flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">Skysmart</strong> онлайн школа — более 1000 уроков</span>
-                </li>
-                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sageLight text-sage flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug"><strong class="text-ink">Scouts</strong> — British Scouting Overseas</span>
-                </li>
-                <li class="sm:col-span-2 flex items-start gap-3 p-3.5 rounded-2xl bg-sageLight/60 border border-sage/15">
-                  <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold">✓</span>
-                  <span class="text-sm leading-snug font-medium text-ink">Индивидуальные занятия и разговорные клубы</span>
-                </li>
-              </ul>
+              <ul id="about-facts" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></ul>
             </div>
           </div>
         </div>
@@ -585,6 +471,31 @@
       }
     });
 
+    // Справочники стилей и иконок
+    const themeMap = {
+      sage: {
+        badge: 'bg-sageLight text-sage',
+        text: 'text-sage',
+        btn: 'bg-sage hover:bg-sageDark'
+      },
+      mustard: {
+        badge: 'bg-mustardLight text-mustard',
+        text: 'text-mustard',
+        btn: 'bg-mustard hover:brightness-95'
+      },
+      terracotta: {
+        badge: 'bg-terracottaLight text-terracotta',
+        text: 'text-terracotta',
+        btn: 'bg-terracotta hover:bg-terracottaDark'
+      }
+    };
+
+    const iconMap = {
+      bulb: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>',
+      grid: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>',
+      lang: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>'
+    };
+
     // Загрузка контента из data/content.json
     async function loadContent() {
       try {
@@ -597,6 +508,83 @@
         if (data.hero_badge) document.getElementById('hero-badge').textContent = data.hero_badge;
         if (data.hero_title) document.getElementById('hero-title').textContent = data.hero_title;
         if (data.hero_text) document.getElementById('hero-text').textContent = data.hero_text;
+
+        // Направления занятий
+        const directionsEl = document.getElementById('directions-grid');
+        directionsEl.innerHTML = '';
+        (data.directions || []).forEach((dir) => {
+          const t = themeMap[dir.theme] || themeMap.sage;
+          const iconPath = iconMap[dir.icon] || iconMap.bulb;
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-3xl p-7 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 border border-ink/5 flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              <div class="w-12 h-12 rounded-2xl ${t.badge} flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${iconPath}</svg>
+              </div>
+              <h2 class="d-title font-heading text-2xl font-bold text-ink ${dir.subtitle ? 'mb-2' : 'mb-3'}"></h2>
+              ${dir.subtitle ? `<p class="d-sub text-xs font-semibold ${t.text} mb-3"></p>` : ''}
+              <p class="d-desc text-sm text-inkMuted leading-relaxed mb-6"></p>
+            </div>
+            <button type="button" class="d-btn w-full py-3.5 px-5 rounded-2xl ${t.btn} text-white font-semibold text-sm active:scale-[0.99] transition-all shadow-sm"></button>`;
+          card.querySelector('.d-title').textContent = dir.title || '';
+          if (dir.subtitle) card.querySelector('.d-sub').textContent = dir.subtitle;
+          card.querySelector('.d-desc').textContent = dir.description || '';
+          const btn = card.querySelector('.d-btn');
+          btn.textContent = dir.button_text || 'Отправить запрос';
+          btn.onclick = () => openRequestModal(dir.modal_value || dir.title || 'Заявка');
+          directionsEl.appendChild(card);
+        });
+
+        // Для кого мои занятия
+        if (data.audience) {
+          if (data.audience.title) document.getElementById('audience-title').textContent = data.audience.title;
+          if (data.audience.subtitle) document.getElementById('audience-subtitle').textContent = data.audience.subtitle;
+          const audienceEl = document.getElementById('audience-grid');
+          audienceEl.innerHTML = '';
+          (data.audience.items || []).forEach((item) => {
+            const t = themeMap[item.theme] || themeMap.sage;
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-3xl p-6 shadow-soft border border-ink/5';
+            card.innerHTML = `
+              <div class="a-num w-10 h-10 rounded-xl ${t.badge} flex items-center justify-center font-heading font-bold mb-4"></div>
+              <h3 class="a-title font-heading text-lg font-bold mb-2"></h3>
+              <p class="a-desc text-sm text-inkMuted leading-relaxed"></p>`;
+            card.querySelector('.a-num').textContent = item.number || '';
+            card.querySelector('.a-title').textContent = item.title || '';
+            card.querySelector('.a-desc').textContent = item.description || '';
+            audienceEl.appendChild(card);
+          });
+        }
+
+        // Обо мне
+        if (data.about) {
+          if (data.about.title) document.getElementById('about-title').textContent = data.about.title;
+          document.getElementById('about-p1').textContent = data.about.paragraph_1 || '';
+          document.getElementById('about-p2').textContent = data.about.paragraph_2 || '';
+          const factsEl = document.getElementById('about-facts');
+          factsEl.innerHTML = '';
+          (data.about.facts || []).forEach((fact) => {
+            const t = themeMap[fact.theme] || themeMap.sage;
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-3 p-3.5 rounded-2xl bg-cream border border-ink/5';
+            li.innerHTML = `
+              <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full ${t.badge} flex items-center justify-center text-xs font-bold">✓</span>
+              <span class="text-sm leading-snug"><strong class="f-title text-ink"></strong><span class="f-text"></span></span>`;
+            li.querySelector('.f-title').textContent = fact.title || '';
+            li.querySelector('.f-text').textContent = fact.text ? ` — ${fact.text}` : '';
+            factsEl.appendChild(li);
+          });
+          if (data.about.highlight) {
+            const hi = document.createElement('li');
+            hi.className = 'sm:col-span-2 flex items-start gap-3 p-3.5 rounded-2xl bg-sageLight/60 border border-sage/15';
+            hi.innerHTML = `
+              <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold">✓</span>
+              <span class="f-hi text-sm leading-snug font-medium text-ink"></span>`;
+            hi.querySelector('.f-hi').textContent = data.about.highlight;
+            factsEl.appendChild(hi);
+          }
+        }
 
         // Фотоальбомы (разделы)
         const photosEl = document.getElementById('photos-grid');

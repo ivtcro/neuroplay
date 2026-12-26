@@ -3,7 +3,7 @@ backend:
   repo: ivtcro/neuroplay
   branch: main
   base_url: https://neuroplay.cz
-  auth_endpoint: api/auth  
+  auth_endpoint: api/auth
 
 media_folder: "site/images/uploads"
 public_folder: "/images/uploads"
@@ -21,6 +21,42 @@ collections:
           - { label: "Плашка над заголовком", name: "hero_badge", widget: "string" }
           - { label: "Главный заголовок", name: "hero_title", widget: "string" }
           - { label: "Описание под заголовком", name: "hero_text", widget: "text" }
+          - label: "Направления занятий (карточки)"
+            name: "directions"
+            widget: "list"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок (необязательно)", name: "subtitle", widget: "string", required: false }
+              - { label: "Описание", name: "description", widget: "text" }
+              - { label: "Текст кнопки", name: "button_text", widget: "string", default: "Отправить запрос" }
+              - { label: "Название для формы заявки", name: "modal_value", widget: "string", required: false }
+              - { label: "Цвет карточки", name: "theme", widget: "select", options: ["sage", "mustard", "terracotta"], default: "sage" }
+              - { label: "Иконка", name: "icon", widget: "select", options: ["bulb", "grid", "lang"], default: "bulb" }
+          - label: "Блок «Для кого мои занятия»"
+            name: "audience"
+            widget: "object"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - label: "Карточки", name: "items", widget: "list"
+                fields:
+                  - { label: "Номер", name: "number", widget: "string" }
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Описание", name: "description", widget: "text" }
+                  - { label: "Цвет номера", name: "theme", widget: "select", options: ["sage", "mustard", "terracotta"], default: "sage" }
+          - label: "Блок «Обо мне»"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Первый абзац", name: "paragraph_1", widget: "text" }
+              - { label: "Второй абзац", name: "paragraph_2", widget: "text" }
+              - label: "Факты и образование", name: "facts", widget: "list"
+                fields:
+                  - { label: "Выделенное название", name: "title", widget: "string" }
+                  - { label: "Описание", name: "text", widget: "string" }
+                  - { label: "Цвет галочки", name: "theme", widget: "select", options: ["sage", "mustard", "terracotta"], default: "sage" }
+              - { label: "Нижняя плашка", name: "highlight", widget: "string" }
           - label: "Фотоальбомы (разделы)"
             name: "gallery_photos"
             widget: "list"
